@@ -2,6 +2,13 @@
 
 Append-only, newest first. Record the *why*, not the *what*.
 
+## 2026-12-24 — Retire the `/hire` page and its film
+`hire.html`, `assets/ain-hire-promo.mp4` and its poster are out of the site. `/hire` and `/hire.html` redirect to the homepage.
+
+**Why:** the page was one product among several. The site now covers one product, AIN, so a separate "AIN Hire" page gave visitors two names for the same thing.
+
+**Reversible:** yes. The last version is in commit `703f590`. The redirects are temporary (302), so browsers will not remember them if the page comes back.
+
 ## 2026-08-23 — Self-host the film instead of embedding YouTube
 The AIN Hire page carries a 1:41 product film. We ship it as `assets/ain-hire-promo.mp4` served from our own origin, not as a YouTube embed.
 

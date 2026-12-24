@@ -1,5 +1,7 @@
 # State — 23 August 2026
 
+> 24 December 2026: the homepage was rebuilt around AIN and `/hire` was retired (see `docs/DECISIONS.md`). Notes below about `hire.html` and the old homepage grid describe the earlier site.
+
 ## Works
 - `hire.html` → **/hire**, the AIN Hire product page. Structure, top to bottom: hero ("Four assistants. One hire you can explain") → **film** → four assistants → **worked example (97 → 69)** → both sides of the hire → governance → fit → CTA. Sections carry ids `top`, `film`, `assistants`, `example`, `how`, `governance`, `fit`; nav and footer link them.
 - **Film is self-hosted** — `assets/ain-hire-promo.mp4` (1:41, 1920×1080, 22 MB) with `preload="none"` behind a poster facade (`assets/ain-hire-film-poster.jpg`, 1600×900). Nothing loads until the visitor clicks, and **no third-party requests at all** — the earlier YouTube embed is gone. Chapter pills seek into the video (`data-t` seconds): 0:56 is the 97 → 69 moment.

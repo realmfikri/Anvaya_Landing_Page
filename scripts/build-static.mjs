@@ -17,7 +17,6 @@ if (!customDomain) {
 const entries = [
   'index.html',
   'demo.html',
-  'hire.html',
   'privacy.html',
   'style.css',
   'home.css',
@@ -61,6 +60,9 @@ for (const entry of entries) {
 
 const redirects = [
   `https://www.${customDomain}/* https://${customDomain}/:splat 301`,
+  // The AIN Hire page is retired; old links go to the homepage.
+  '/hire / 302',
+  '/hire.html / 302',
 ];
 
 await writeFile(path.join(dist, '_redirects'), `${redirects.join('\n')}\n`);
