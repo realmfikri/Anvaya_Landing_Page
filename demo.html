@@ -2,205 +2,116 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Request a Demo · Anvaya</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test AIN on one role</title>
+<meta name="description" content="Tell us which role you have in mind. We'll email you to arrange a short call.">
+<meta name="theme-color" content="#0B0707">
+<link rel="icon" href="assets/anvaya-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-<link rel="icon" href="assets/anvaya-icon.png">
 <style>
-  .demo-wrap{position:relative;z-index:5;min-height:100vh;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;padding:96px 20px 64px;}
-  .demo-back{position:fixed;top:22px;left:24px;z-index:60;display:flex;align-items:center;gap:11px;}
-  .demo-back img{height:32px;width:auto;}
-  .demo-back .word{font-weight:700;font-size:20px;letter-spacing:-.01em;color:var(--word,#CBC3BD);}
-  .demo-card{width:100%;max-width:560px;background:var(--panel);backdrop-filter:blur(16px);
-    border:1px solid var(--line-2);border-radius:24px;padding:40px 38px 34px;
-    box-shadow:0 40px 100px -40px rgba(0,0,0,.9);}
-  .demo-card .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;
-    letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:16px;}
-  .demo-card .eyebrow .d{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);}
-  .demo-card h1{font-size:clamp(28px,4vw,38px);font-weight:700;letter-spacing:-.02em;line-height:1.06;color:var(--ink-0);text-wrap:balance;}
-  .demo-card .lede{margin-top:12px;font-size:15px;color:var(--ink-1);line-height:1.6;}
-  form{margin-top:26px;display:grid;gap:16px;}
-  .row{display:grid;gap:16px;grid-template-columns:1fr 1fr;}
-  .field{display:flex;flex-direction:column;gap:7px;}
-  .field.full{grid-column:1 / -1;}
-  label{font-size:12px;font-weight:600;color:var(--ink-2);letter-spacing:.02em;}
-  label .req{color:var(--red);}
-  input,select,textarea{font-family:var(--font);font-size:15px;font-weight:500;color:var(--ink-0);
-    background:var(--bg-1);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;
-    transition:border-color .2s,box-shadow .2s;width:100%;}
-  textarea{resize:vertical;min-height:92px;line-height:1.5;}
-  input::placeholder,textarea::placeholder{color:var(--ink-3);}
-  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(230,73,61,.18);}
-  select{appearance:none;cursor:pointer;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238C7E78' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-    background-repeat:no-repeat;background-position:right 14px center;padding-right:40px;}
-  .btn-submit{margin-top:6px;font-family:var(--font);font-weight:600;font-size:15.5px;cursor:pointer;
-    border:none;border-radius:999px;padding:14px 22px;background:var(--red);color:#FBEDE9;
-    box-shadow:0 0 0 1px rgba(230,96,84,.4),0 10px 38px -8px rgba(230,96,84,.6);
-    transition:transform .18s var(--ease),background .25s,box-shadow .25s;
-    display:inline-flex;align-items:center;justify-content:center;gap:9px;}
-  .btn-submit:hover{background:var(--red-bright);}
-  .btn-submit:active{transform:translateY(1px) scale(.99);}
-  .btn-submit:disabled{opacity:.6;cursor:not-allowed;}
-  .form-note{font-size:12px;color:var(--ink-3);text-align:center;line-height:1.5;}
-  .form-msg{font-size:13.5px;border-radius:12px;padding:11px 14px;line-height:1.5;display:none;}
-  .form-msg.err{display:block;color:#F8C6BF;background:rgba(230,73,61,.12);border:1px solid rgba(230,73,61,.35);}
-  /* success state */
-  .demo-success{display:none;text-align:center;}
-  .demo-success.show{display:block;}
-  .demo-success .tick{width:62px;height:62px;border-radius:50%;margin:0 auto 22px;display:grid;place-items:center;
-    background:rgba(227,168,87,.12);box-shadow:inset 0 0 0 1.5px var(--gold);}
-  .demo-success .tick svg{width:30px;height:30px;stroke:var(--gold);}
-  .demo-success h2{font-size:26px;font-weight:700;letter-spacing:-.02em;color:var(--ink-0);}
-  .demo-success p{margin-top:12px;font-size:15px;color:var(--ink-1);line-height:1.6;}
-  .demo-success a{display:inline-block;margin-top:24px;font-size:14.5px;font-weight:600;color:var(--red);}
-  @media(max-width:520px){
-    .row{grid-template-columns:1fr;}
-    .demo-card{padding:32px 22px 28px;}
-  }
+  :focus-visible{outline:3px solid var(--gold-bright);outline-offset:3px;border-radius:6px}
+  .scene{position:fixed;inset:auto 0 0;height:62vh;z-index:0;pointer-events:none;-webkit-mask:linear-gradient(transparent,#000 60%);mask:linear-gradient(transparent,#000 60%)}
+  .scene img{width:100%;height:100%;object-fit:cover;opacity:.55}
+  .top{position:relative;z-index:5;padding:20px 32px}
+  .top a{display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:23px}
+  .top img{height:38px;width:auto}
+  main{position:relative;z-index:5;padding:28px 20px 90px}
+  .card{max-width:640px;margin:0 auto;padding:46px 48px 44px;border-radius:24px;background:rgba(24,15,14,.95);border:1px solid rgba(247,242,238,.14);box-shadow:0 50px 110px -40px #000}
+  h1,h2{font-size:clamp(34px,5vw,48px);font-weight:700;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+  .lede{margin-top:14px;font-size:18px;color:var(--ink-1);max-width:44ch}
+  form{display:grid;grid-template-columns:1fr 1fr;gap:24px 18px;margin-top:34px}
+  .full{grid-column:1/-1}
+  label.t,legend{display:block;font-size:16px;font-weight:700;margin-bottom:9px}
+  legend{margin-bottom:11px}
+  fieldset{border:0;min-width:0}
+  input[type=text],input[type=email]{width:100%;height:54px;padding:0 17px;font:600 17px var(--font);color:#1A0C0A;background:#FFF6F1;border:2px solid transparent;border-radius:12px}
+  input::placeholder{color:#806963;opacity:1}
+  .opts{display:flex;flex-wrap:wrap;gap:9px}
+  .opts label{position:relative;cursor:pointer}
+  .opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+  .opts span{display:flex;align-items:center;min-height:46px;padding:6px 17px;border:1.5px solid rgba(247,242,238,.32);border-radius:12px;font-weight:600;font-size:16px;color:#E9DDD6}
+  .opts label:hover span{border-color:var(--gold)}
+  .opts input:checked+span{background:var(--gold);border-color:var(--gold);color:#1A0C0A}
+  .opts input:focus-visible+span{outline:3px solid var(--gold-bright);outline-offset:3px}
+  .opt{font-weight:500;color:var(--ink-1)}
+  .err{display:none;margin-top:8px;font-size:15px;font-weight:600;color:#FF9A8E}
+  .bad .err{display:block}
+  .bad input[type=text],.bad input[type=email]{border-color:var(--red)}
+  .bad .opts span{border-color:var(--red)}
+  .note{font-size:15px;color:var(--ink-1)}
+  .note a{color:var(--ink-0);text-decoration:underline;text-underline-offset:3px}
+  .btn{width:100%;min-height:56px;justify-content:center;font-size:18px;font-weight:700}
+  .btn:disabled{opacity:.65;cursor:wait}
+  #fail{font-weight:600;color:#FF9A8E}#fail:empty{display:none}
+  #done{text-align:center}#done img{display:block;width:100%;height:auto;margin:0 0 26px}#done .lede{margin-inline:auto}
+  [hidden]{display:none!important}
+  @media(max-width:560px){.top{padding:18px 20px}main{padding:14px 14px 60px}.card{padding:32px 22px}form{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="bg-field"></div>
-<div class="grid-lines"></div>
-<div id="contours"></div>
-
-<a class="demo-back" href="index.html">
-  <img src="assets/anvaya-icon.png" alt="Anvaya">
-  <span class="word">Anvaya</span>
-</a>
-
-<main class="demo-wrap">
-  <div class="demo-card">
-    <!-- FORM -->
-    <div id="form-view">
-      <span class="eyebrow"><span class="d"></span>Request a demo</span>
-      <h1>Put agents to work in your organization</h1>
-      <p class="lede">Tell us a little about your team and what you'd like to automate. We'll be in touch to set up a tailored walkthrough.</p>
-
-      <form id="demo-form" novalidate>
-        <div class="form-msg" id="form-error"></div>
-        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
-        <div class="row">
-          <div class="field">
-            <label for="name">Full name <span class="req">*</span></label>
-            <input id="name" name="name" type="text" autocomplete="name" placeholder="Dewi Rangga" required>
-          </div>
-          <div class="field">
-            <label for="email">Work email <span class="req">*</span></label>
-            <input id="email" name="email" type="email" autocomplete="email" placeholder="dewi@company.co.id" required>
-          </div>
+<div class="scene" aria-hidden="true"><img src="assets/3d/final.webp" alt=""></div>
+<header class="top"><a href="index.html"><img src="assets/anvaya-mark.svg" alt="" width="28" height="42"><span class="fullname"><b>A</b>nvaya <b>I</b>nteligensia <b>N</b>usantara <em>(AIN)</em></span></a></header>
+<main>
+  <div class="card">
+    <div id="ask">
+      <h1>Test AIN on one role</h1>
+      <p class="lede">Tell us which role you have in mind. We'll email you to arrange a short call.</p>
+      <form id="form" novalidate>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+        <div class="f"><label class="t" for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required aria-describedby="e1"><p class="err" id="e1">Please fill this in so we can reply.</p></div>
+        <div class="f"><label class="t" for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="e3"><p class="err" id="e3">Please check your email address.</p></div>
+        <div class="f full"><label class="t" for="company">Company</label><input id="company" name="company" type="text" autocomplete="organization" required aria-describedby="e2"><p class="err" id="e2">Please fill this in so we can reply.</p></div>
+        <fieldset class="f full" aria-describedby="e4"><legend>I work at</legend>
+          <div class="opts">
+            <label><input type="radio" name="workplace" value="A headhunting firm" required><span>A headhunting firm</span></label>
+            <label><input type="radio" name="workplace" value="A company's hiring team"><span>A company's hiring team</span></label>
+            <label><input type="radio" name="workplace" value="Somewhere else"><span>Somewhere else</span></label>
+          </div><p class="err" id="e4">Please fill this in so we can reply.</p></fieldset>
+        <div class="f full"><label class="t" for="role">Role you'd like to test</label><input id="role" name="role" type="text" maxlength="120" autocomplete="off" placeholder="AI Engineer" required aria-describedby="e5 cv"><p class="err" id="e5">Please fill this in so we can reply.</p>
+          <p class="note" id="cv" style="margin-top:9px">Please don't include CVs or candidate details here.</p></div>
+        <fieldset class="full"><legend>What would you like us to build next? <span class="opt">(optional)</span></legend>
+          <div class="opts">
+            <label><input type="radio" name="next" value="Salary range"><span>Salary range</span></label>
+            <label><input type="radio" name="next" value="Values match"><span>Values match</span></label>
+            <label><input type="radio" name="next" value="Staying longer"><span>Staying longer</span></label>
+            <label><input type="radio" name="next" value="Ready to talk"><span>Ready to talk</span></label>
+            <label><input type="radio" name="next" value="Wider search"><span>Wider search</span></label>
+            <label><input type="radio" name="next" value="AI interviews"><span>AI interviews</span></label>
+          </div></fieldset>
+        <div class="full">
+          <p id="fail" role="alert" style="margin-bottom:14px"></p>
+          <button class="btn btn-primary" type="submit" id="send">Test it on one role</button>
+          <p class="note" style="margin-top:16px">We'll use these details to contact you about the pilot. Read our <a href="privacy.html">privacy notice</a>.</p>
         </div>
-        <div class="row">
-          <div class="field">
-            <label for="company">Company <span class="req">*</span></label>
-            <input id="company" name="company" type="text" autocomplete="organization" placeholder="PT Nusantara" required>
-          </div>
-          <div class="field">
-            <label for="phone">Phone</label>
-            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+62 ...">
-          </div>
-        </div>
-        <div class="row">
-          <div class="field">
-            <label for="team">Team size</label>
-            <select id="team" name="team">
-              <option value="">Select…</option>
-              <option>1–50</option>
-              <option>51–200</option>
-              <option>201–1,000</option>
-              <option>1,000+</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="area">Primary interest</label>
-            <select id="area" name="area">
-              <option value="">Select…</option>
-              <option>AIN People (HR)</option>
-              <option>AIN Finance</option>
-              <option>AIN Legal</option>
-              <option>AIN IoT</option>
-              <option>AIN Consulting</option>
-              <option>Not sure yet</option>
-            </select>
-          </div>
-        </div>
-        <div class="field full">
-          <label for="message">What would you like to automate?</label>
-          <textarea id="message" name="message" placeholder="A few words on the work you'd like agents to take on."></textarea>
-        </div>
-        <button class="btn-submit" type="submit" id="submit-btn">
-          <span class="btn-label">Request a Demo</span>
-          <svg class="arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </button>
-        <p class="form-note">We'll only use your details to contact you about Anvaya. No spam.</p>
       </form>
     </div>
-
-    <!-- SUCCESS -->
-    <div class="demo-success" id="success-view">
-      <div class="tick">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-      </div>
-      <h2>Thank you — request received</h2>
-      <p>We've logged your request and our team will reach out shortly to arrange your walkthrough.</p>
-      <a href="index.html">← Back to home</a>
+    <div id="done" tabindex="-1" hidden>
+      <img src="assets/photos/needs-s.webp" alt="" width="900" height="519">
+      <h2>Thanks. We've got your role.</h2>
+      <p class="lede">We'll email you to arrange a short call. While you wait, think of a role where you know who was hired. We'll start there.</p>
     </div>
   </div>
 </main>
-
 <script>
 (function(){
-  const form = document.getElementById('demo-form');
-  const btn = document.getElementById('submit-btn');
-  const label = btn.querySelector('.btn-label');
-  const errBox = document.getElementById('form-error');
-
-  function showError(msg){ errBox.textContent = msg; errBox.classList.add('err'); errBox.style.display='block'; }
-  function clearError(){ errBox.style.display='none'; }
-
-  form.addEventListener('submit', async (e)=>{
-    e.preventDefault();
-    clearError();
-
-    const data = Object.fromEntries(new FormData(form).entries());
-    if(!data.name || !data.email || !data.company){
-      showError('Please fill in your name, work email, and company.');
-      return;
-    }
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)){
-      showError('Please enter a valid email address.');
-      return;
-    }
-
-    data.page = location.href;
-    data.submittedAt = new Date().toISOString();
-
-    btn.disabled = true;
-    label.textContent = 'Sending…';
-
+  const form=document.getElementById('form'),send=document.getElementById('send'),fail=document.getElementById('fail');
+  try{const r=sessionStorage.getItem('anvaya_role');if(r)form.elements.role.value=r;}catch(_){}
+  const okay=f=>{const i=f.querySelector('input');if(i.type==='radio')return !!f.querySelector(':checked');const v=i.value.trim();return i.type==='email'?/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v):!!v;};
+  const mark=f=>{const good=okay(f);f.classList.toggle('bad',!good);f.querySelectorAll('input').forEach(i=>good?i.removeAttribute('aria-invalid'):i.setAttribute('aria-invalid','true'));return good;};
+  const fields=[...form.querySelectorAll('.f')];
+  fields.forEach(f=>f.addEventListener('input',()=>{if(f.classList.contains('bad'))mark(f);}));
+  form.addEventListener('submit',async e=>{
+    e.preventDefault(); fail.textContent='';
+    const bad=fields.filter(f=>!mark(f)); if(bad.length){bad[0].querySelector('input').focus();return;}
+    const data=Object.fromEntries(new FormData(form)); data.page=location.origin+location.pathname; data.submittedAt=new Date().toISOString();
+    send.disabled=true;
     try{
-      const res = await fetch('/api/demo', {
-        method:'POST',
-        headers:{'Content-Type':'application/json'},
-        body: JSON.stringify(data)
-      });
-      if(!res.ok){
-        const j = await res.json().catch(()=>({}));
-        throw new Error(j.error || ('Request failed ('+res.status+')'));
-      }
-      document.getElementById('form-view').style.display='none';
-      document.getElementById('success-view').classList.add('show');
-      window.scrollTo({top:0, behavior:'smooth'});
-    }catch(err){
-      showError(err.message || 'Something went wrong. Please try again or email us directly.');
-      btn.disabled = false;
-      label.textContent = 'Request a Demo';
-    }
+      const r=await fetch('/api/demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}); if(!r.ok)throw 0;
+      try{sessionStorage.removeItem('anvaya_role');}catch(_){}
+      document.getElementById('ask').hidden=true; const d=document.getElementById('done'); d.hidden=false; d.focus(); scrollTo(0,0);
+    }catch(_){fail.textContent="That didn't go through. Please try again.";send.disabled=false;}
   });
 })();
 </script>
-<script src="contours.js"></script>
 </body>
 </html>

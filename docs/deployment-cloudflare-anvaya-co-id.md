@@ -216,7 +216,7 @@ Expected backend response:
 {"ok":true,"stored":[]}
 ```
 
-If `SHEET_WEBHOOK_URL` or Resend variables are configured, `stored` should include the integration status codes.
+This response is from June 2026. The form now answers `{"ok":true}` only when the request really reached the sheet or the inbox, and an error (502) when nothing is connected or saving failed.
 
 ## Rollback
 
@@ -248,7 +248,7 @@ DNS rollback:
 
 The deploy command above is a direct Wrangler upload. If the Cloudflare dashboard Git integration is also enabled, keep its build settings aligned with this document.
 
-The demo backend is ported to Cloudflare Pages Functions, but durable lead capture and email notification only work after the owner configures `SHEET_WEBHOOK_URL` or the Resend environment variables in Cloudflare Pages. Without those variables, submissions validate successfully and are written to Cloudflare function logs only.
+The demo backend is ported to Cloudflare Pages Functions, but durable lead capture and email notification only work after the owner configures `SHEET_WEBHOOK_URL` or the Resend environment variables in Cloudflare Pages. Without those variables the form shows an error instead of a thank you.
 
 The `www` redirect depends on `www.anvaya.co.id` being attached to the same Pages project or on an explicit Cloudflare Redirect Rule.
 

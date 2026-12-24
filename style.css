@@ -1,6 +1,6 @@
 /* ============================================================
    ANVAYA — Landing page (dark, cinematic, operational)
-   Brand: Quicksand · Anvaya light-blue (cyan) accent · teal "active"
+   Brand: Quicksand · red accent · gold for live and active states
    ============================================================ */
 
 @font-face{font-family:'Quicksand';src:url('fonts/Quicksand-Light.woff2') format('woff2');font-weight:300;font-style:normal;font-display:swap;}
@@ -103,8 +103,8 @@ header.nav.scrolled{background:rgba(6,8,11,.72);backdrop-filter:blur(14px) satur
   border-radius:999px;padding:11px 22px;transition:transform .18s var(--ease),background .25s,box-shadow .25s,color .25s;
   display:inline-flex;align-items:center;gap:9px;white-space:nowrap;}
 .btn:active{transform:translateY(1px) scale(.99);}
-.btn-primary{background:var(--red);color:#FBEDE9;box-shadow:0 0 0 1px rgba(230,96,84,.4),0 8px 30px -8px rgba(230,96,84,.5);}
-.btn-primary:hover{background:var(--red-bright);box-shadow:0 0 0 1px rgba(244,117,103,.6),0 10px 38px -8px rgba(230,96,84,.7);}
+.btn-primary{background:#D13A2E;color:#fff;box-shadow:0 0 0 1px rgba(230,96,84,.4),0 8px 30px -8px rgba(230,96,84,.5);}
+.btn-primary:hover{background:#B92F24;box-shadow:0 0 0 1px rgba(244,117,103,.6),0 10px 38px -8px rgba(230,96,84,.7);}
 .btn-ghost{background:rgba(230,96,84,.04);color:var(--ink-0);box-shadow:inset 0 0 0 1px var(--line-2);}
 .btn-ghost:hover{background:rgba(230,96,84,.10);box-shadow:inset 0 0 0 1px var(--red);}
 .btn .arrow{transition:transform .25s var(--ease);}
@@ -443,3 +443,9 @@ footer{position:relative;z-index:5;border-top:1px solid var(--line);margin-top:1
   .hero .cta-row .btn,.cta .cta-row .btn{width:100%;justify-content:center;}
   .hero .cta-row,.cta .cta-row{width:100%;}
 }
+
+/* the name beside the logo: the coloured letters spell AIN */
+.fullname{display:block;font-weight:700;font-size:19px;letter-spacing:-.02em;line-height:1.15;color:#F7F2EE}
+.fullname b{font-weight:700;color:#FF6A5A}.fullname em{font-style:normal;color:#F2C173;white-space:nowrap}
+@media(max-width:1180px){.fullname{max-width:11.2em}}
+@media(max-width:900px){.fullname{font-size:16px}}

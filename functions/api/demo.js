@@ -1,4 +1,4 @@
-const FIELDS = ['name', 'email', 'company', 'phone', 'team', 'area', 'message', 'page', 'submittedAt'];
+const FIELDS = ['name', 'email', 'company', 'phone', 'team', 'area', 'message', 'workplace', 'role', 'next', 'page', 'submittedAt'];
 
 function clean(value) {
   return String(value == null ? '' : value).slice(0, 2000).trim();
@@ -51,12 +51,12 @@ export async function onRequestPost(context) {
   data.submittedAt = data.submittedAt || new Date().toISOString();
   data.ip = clean(request.headers.get('cf-connecting-ip') || request.headers.get('x-forwarded-for')).split(',')[0];
 
-  if (!data.name || !data.email || !data.company) {
-    return json({ error: 'Name, email, and company are required.' }, { status: 400 });
+  if (!data.name || !data.email || !data.company || !data.workplace || !data.role) {
+    return json({ error: 'Please fill this in so we can reply.' }, { status: 400 });
   }
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
-    return json({ error: 'Please provide a valid email address.' }, { status: 400 });
+    return json({ error: 'Please check your email address.' }, { status: 400 });
   }
 
   if (clean(body._gotcha)) {
@@ -66,6 +66,7 @@ export async function onRequestPost(context) {
   console.log('DEMO_REQUEST', JSON.stringify(data));
 
   const results = [];
+  let saved = false;
 
   if (env.SHEET_WEBHOOK_URL) {
     try {
@@ -74,7 +75,10 @@ export async function onRequestPost(context) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       });
-      results.push(`sheet:${response.status}`);
+      const reply = await response.json().catch(() => ({}));   // the script answers 200 even when it could not save
+      if (!response.ok || reply.ok !== true) throw new Error(`status ${response.status} ${clean(reply.error).slice(0, 200)}`);
+      saved = true;
+      results.push('sheet:ok');
     } catch (error) {
       console.error('SHEET_WEBHOOK_ERROR', error.message);
       results.push('sheet:error');
@@ -95,21 +99,29 @@ export async function onRequestPost(context) {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          from: env.FROM_EMAIL || 'Anvaya <onboarding@resend.dev>',
+          from: env.FROM_EMAIL || 'AIN <onboarding@resend.dev>',
           to: [env.NOTIFY_EMAIL],
           reply_to: data.email,
-          subject: `New demo request - ${data.company} (${data.name})`,
+          subject: `New pilot request - ${data.company} (${data.name})`,
           text: lines,
         }),
       });
-      results.push(`email:${response.status}`);
+      if (!response.ok) throw new Error(`status ${response.status}`);
+      saved = true;
+      results.push('email:ok');
     } catch (error) {
       console.error('RESEND_ERROR', error.message);
       results.push('email:error');
     }
   }
 
-  return json({ ok: true, stored: results });
+  // Only say thank you when the request really reached the sheet or the inbox.
+  if (!saved) {
+    if (!results.length) console.error('NO_DESTINATION', 'Set SHEET_WEBHOOK_URL, or RESEND_API_KEY and NOTIFY_EMAIL.');
+    return json({ error: "That didn't go through. Please try again." }, { status: 502 });
+  }
+
+  return json({ ok: true });
 }
 
 export async function onRequestOptions() {
