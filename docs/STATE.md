@@ -1,28 +1,32 @@
-# State — 23 August 2026
+# State — 24 December 2026
 
 ## Works
-- `hire.html` → **/hire**, the AIN Hire product page. Structure, top to bottom: hero ("Four assistants. One hire you can explain") → **film** → four assistants → **worked example (97 → 69)** → both sides of the hire → governance → fit → CTA. Sections carry ids `top`, `film`, `assistants`, `example`, `how`, `governance`, `fit`; nav and footer link them.
-- **Film is self-hosted** — `assets/ain-hire-promo.mp4` (1:41, 1920×1080, 22 MB) with `preload="none"` behind a poster facade (`assets/ain-hire-film-poster.jpg`, 1600×900). Nothing loads until the visitor clicks, and **no third-party requests at all** — the earlier YouTube embed is gone. Chapter pills seek into the video (`data-t` seconds): 0:56 is the 97 → 69 moment.
-- `index.html` — the AIN People card in the platform grid is now an `<a>` to `hire.html` with an "Explore AIN Hire" affordance; footer links it too. `style.css` gained `.prod{display:block}` and the `.p-more` rules to make the card a link without breaking the grid.
-- `scripts/build-static.mjs` lists `hire.html` in `entries`.
+- **Homepage (`index.html` → `/`)** — rebuilt around one message: "AI recruiter for Indonesia / Find the people worth calling". Sections by id: `top`, `problem`, `know`, `how`, `trust`, `fit`, `pilot`. Styling split: shared shell in `style.css`, homepage-specific in `home.css`.
+- **Motion** — `backdrop.js` (contour field), `hero3d.js` + `globe.js` (three.js scenes), and real footage in `assets/film/*.mp4` (a `-s` variant is served under 900px wide). Everything is lazy, pauses off-screen, is skipped when the visitor has Save-Data on, and there is one `#motion` button that stops all of it. If three.js fails to load the still images stay in place — the page does not break.
+- `hire.html` → **/hire** — unchanged in structure, but every claim about the **AI interview now carries an "In development" badge** (hero, chapter pills, assistant two, the worked example's step 2, both journey lists). Keep those badges until the interview actually ships.
+- `demo.html` → **/demo** — the pilot form. Now also requires `workplace` and `role`; posts to `functions/api/demo.js`.
+- `.claude/launch.json` — `landing-static` serves `dist/` on :4173. Run `npm run build` first; it serves the build output, not the source tree.
 - Deployed to Cloudflare Pages (project `anvaya-landing-page`, branch `main`) via `npm run deploy:cloudflare`.
-- `.claude/launch.json` — `landing-static` serves `dist/` on :4173 for local preview. Run `npm run build` first; it serves the build output, not the source tree.
 
 ## In flight
-Nothing half-finished.
+- **`privacy.html` is an unfinished draft and is deliberately NOT shipped.** The file is in the repo, it is not in `entries` in `scripts/build-static.mjs`, and the footer links to it were removed from `index.html` and `hire.html` (and the consent line in `demo.html`). It still carries its own "a lawyer needs to review this" banner and five `<mark>` placeholders: privacy contact email, legal basis + why the IP is kept, which services store/email the form, retention period, and how to ask for access/correction/deletion. **Fill those in, get it reviewed, then re-add it to `entries` and restore the three links.**
+- **The pilot form has no destination.** `wrangler pages secret list` on `anvaya-landing-page` returns an empty list: neither `SHEET_WEBHOOK_URL` nor the Resend variables are set. Visitors get a thank-you and the request only reaches the live function log, tagged `NOT_SAVED`. **Leads submitted right now are lost.** `storage/google-apps-script.gs` is the ready-made fix — its header comment is the five-minute setup.
 
 ## Next steps
-- Consider an Indonesian version of the page; the film is English-only and the product UI is Indonesian.
-- Decide what happens to the older Indonesian AIN Hire page at `https://anvaya.co.id/ain-hire` (a different system — see below).
-- Replace the reconstructed half of the worked example with real rows if the showcase data becomes reachable. The page already discloses that it is illustrative.
+- Set `SHEET_WEBHOOK_URL` (or the Resend pair) in Cloudflare, redeploy, and send one test submission end to end. This is the highest-value loose end.
+- Finish and re-link the privacy notice — a public pilot form collecting names, emails and IPs without one is the wrong way round.
+- Self-host three.js instead of pulling it from `unpkg.com` (see `DECISIONS.md`).
+- Delete `earth-data.js` (295 KB) — nothing references it any more and it is no longer shipped.
+- Consider an Indonesian version; the film is English-only and the product UI is Indonesian.
+- Still open: what happens to the older Indonesian AIN Hire page at `https://anvaya.co.id/ain-hire` (a different system — see below).
 
 ## Don't be fooled by
-- **The 97 → 69 example is part real, part reconstruction, and the page says so in the `.disc` note at `hire.html:464` — don't quietly delete that note.** Real: Lukman's CV score of 97, his rank, the quoted evidence line, the "not recommended to advance" outcome. Reconstructed: the interview competency split and the anchored levels behind the 55, plus the 33%/67% stage weights — chosen so the arithmetic checks end to end.
-- **Do not claim time saved, cost saved, accuracy, bias reduction, or market primacy anywhere on this page.** None of it is measured in AIN Hire. Lukman is also **not** rank 1.
-- **`/ain-hire` on the apex domain is NOT this repo.** A Cloudflare Worker route `anvaya.co.id/ain-hire*` → script `ain-hire-proxy` claims the whole prefix and serves the Next.js page from the `ain-hire` repo. That is why this page ships as `hire.html` → `/hire`. Other routes on the zone: `/ain-hire-mvp*`, `/ain-hire-v2*`, `/ain-hire-demo*`, `/job-portal*`.
-- The product is **not** WhatsApp-first. Candidates apply from the public job page and check status with a six-digit email OTP.
-- `hire.html` deliberately does **not** load `main.js` (it assumes `index.html`'s tweaks-panel DOM and throws without it). The page carries its own inline script: nav state, scroll reveals, CTA routing, and the film facade.
-- Any new top-level page or asset **directory** must be in the `entries` array in `scripts/build-static.mjs` or it silently won't ship. (New files inside `assets/` are fine — the whole directory is copied.)
+- **`{"ok":true}` from `/api/demo` does not mean the lead was saved.** With nothing connected the function returns `ok` and logs `NOT_SAVED`. Only a row in the sheet or a mail in the inbox proves it. If a destination *is* connected and fails, the form answers 502 on purpose.
+- **The Apps Script must return `{ok:true}`.** `functions/api/demo.js` treats any other reply as a failure, because the script answers HTTP 200 even when it could not save. If you change `storage/google-apps-script.gs`, redeploy it as a **new version** (Deploy > Manage deployments > edit > New version) or the live webhook keeps running the old code.
+- **The 97 → 69 example on `/hire` is part real, part reconstruction, and the page says so in the `.disc` note — don't quietly delete that note.** Real: Lukman's CV score of 97, his rank, the quoted evidence line, the "not recommended to advance" outcome. Reconstructed: the interview competency split, the anchored levels behind the 55, and the 33%/67% stage weights.
+- **Do not claim time saved, cost saved, accuracy, bias reduction, or market primacy anywhere.** None of it is measured. Lukman is also **not** rank 1.
+- **`/ain-hire` on the apex domain is NOT this repo.** A Cloudflare Worker route `anvaya.co.id/ain-hire*` → script `ain-hire-proxy` claims the whole prefix for a different repo's Next.js app. That is why this page ships as `hire.html` → `/hire`. Other routes on the zone: `/ain-hire-mvp*`, `/ain-hire-v2*`, `/ain-hire-demo*`, `/job-portal*`.
+- Any new top-level page or asset **directory** must be in the `entries` array in `scripts/build-static.mjs` or it silently won't ship. New files inside `assets/` are fine — the whole directory is copied.
 - Section content is gated behind `.reveal` (`opacity:0` until IntersectionObserver adds `.in`). A headless or hidden-tab screenshot shows a black page. Force it: `document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'))`.
-- `.ev li` (assistant bullets) is **not** flex — bullets are absolutely positioned. It was flex once, and every `<b>` inside became its own flex item, shredding the line into columns. Don't "restore" flex there.
-- Branch `agent/add-ain-hire-page` holds an **abandoned** earlier variant of this page built on a YouTube embed. It was kept so the work isn't lost; do not merge it.
+- `.ev li` on `/hire` is **not** flex — bullets are absolutely positioned. It was flex once, and every `<b>` inside became its own flex item, shredding the line into columns. Don't "restore" flex there.
+- Branch `agent/add-ain-hire-page` holds an **abandoned** YouTube-embed variant of `/hire`. Kept so the work isn't lost; do not merge it.

@@ -2,6 +2,24 @@
 
 Append-only, newest first. Record the *why*, not the *what*.
 
+## 2026-12-24 — Ship the AI-recruiter homepage, but hold the privacy notice back
+`feature/ai-recruiter-home` landed in full except `privacy.html`, which is dropped from `entries` in `scripts/build-static.mjs` and unlinked from `index.html`, `hire.html` and `demo.html`.
+
+**Why:** the page carries its own banner saying a lawyer must review it before the site is published, and five unfilled placeholders (contact email, legal basis, processors, retention, data-subject rights). Publishing it would put "add email address" on a public privacy notice — worse than having none, because it reads as negligence rather than as absence. The rest of the branch was verified good and there was no reason to hold it hostage to that one file.
+
+**Rejected:** shipping it with the draft banner visible (the banner is an internal note, not a disclosure); deleting the file (the draft is a decent skeleton and the work would be redone).
+
+**Reversible:** yes, in one commit — fill the placeholders, re-add `'privacy.html'` to `entries`, restore the three links. Until then the pilot form collects names, emails and IPs with no published notice, which is a real gap, not a tidy state.
+
+## 2026-12-24 — three.js comes from unpkg, and that contradicts an earlier decision
+`main.js` lazy-loads `https://unpkg.com/three@0.160.0/build/three.min.js` for the globe and hero scenes.
+
+**Why it stands for now:** the load is deferred until the section is near the viewport, and failure is handled — `quiet()` logs and the still images stay. So it costs nothing on first paint and cannot break the page.
+
+**Why it is still wrong:** the August decision below self-hosted the film specifically so the page makes zero third-party requests while it argues for data governance. This reintroduces one, on every visit that scrolls, with no SRI hash — so unpkg can serve arbitrary code into the page. Self-host `three.min.js` in `assets/` and pin it.
+
+**Reversible:** yes, trivially — vendor the file and change one URL.
+
 ## 2026-08-23 — Self-host the film instead of embedding YouTube
 The AIN Hire page carries a 1:41 product film. We ship it as `assets/ain-hire-promo.mp4` served from our own origin, not as a YouTube embed.
 

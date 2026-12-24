@@ -18,7 +18,6 @@ const entries = [
   'index.html',
   'demo.html',
   'hire.html',
-  'privacy.html',
   'style.css',
   'home.css',
   'main.js',
