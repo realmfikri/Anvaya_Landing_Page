@@ -115,9 +115,14 @@ export async function onRequestPost(context) {
     }
   }
 
-  // Only say thank you when the request really reached the sheet or the inbox.
+  // Nothing connected yet: the visitor still gets the thank you, but the request is only in the function log.
+  if (!results.length) {
+    console.error('NOT_SAVED', 'Set SHEET_WEBHOOK_URL, or RESEND_API_KEY and NOTIFY_EMAIL.');
+    return json({ ok: true });
+  }
+
+  // Connected but saving failed: ask the visitor to try again.
   if (!saved) {
-    if (!results.length) console.error('NO_DESTINATION', 'Set SHEET_WEBHOOK_URL, or RESEND_API_KEY and NOTIFY_EMAIL.');
     return json({ error: "That didn't go through. Please try again." }, { status: 502 });
   }
 
