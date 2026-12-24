@@ -17,7 +17,6 @@ if (!customDomain) {
 const entries = [
   'index.html',
   'demo.html',
-  'privacy.html',
   'style.css',
   'home.css',
   'main.js',
