@@ -2,6 +2,15 @@
 
 Append-only, newest first. Record the *why*, not the *what*.
 
+## 2026-12-24 — Pilot requests go to a Google Sheet, not Resend
+`SHEET_WEBHOOK_URL` is the one configured destination. The Resend path in `functions/api/demo.js` still works but has no keys.
+
+**Why:** the Sheet costs nothing, keeps a list the founders can read without a tool, and the same script sends the notification email. Resend would send the email but keep no list.
+
+**Accepted cost:** the web app has to be open to "Anyone" for the form to reach it, so whoever has the URL can add rows. That is why it is a Cloudflare secret and never goes in this public repo.
+
+**Reversible:** yes. Set `RESEND_API_KEY` and `NOTIFY_EMAIL`, remove `SHEET_WEBHOOK_URL`, redeploy. If the URL leaks: archive the deployment in Apps Script, make a new one, replace the secret, redeploy.
+
 ## 2026-12-24 — Retire the `/hire` page and its film
 `hire.html`, `assets/ain-hire-promo.mp4` and its poster are out of the site. `/hire` and `/hire.html` redirect to the homepage.
 
